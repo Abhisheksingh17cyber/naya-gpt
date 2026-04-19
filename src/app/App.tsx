@@ -15,8 +15,9 @@ import FeaturesPage from "./pages/FeaturesPage";
 import About from "./pages/About";
 import Blog from "./pages/Blog";
 import { Chat } from "./pages/Chat";
+import Login from "./pages/Login";
 
-// ScrollToTop component ensures navigating to a new page scrolls up
+// ScrollToTop component
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -28,6 +29,9 @@ function ScrollToTop() {
 function PageLayout() {
   const { pathname } = useLocation();
   const isChat = pathname === '/ask';
+  const isLogin = pathname === '/login';
+  const showNavFooter = !isChat && !isLogin;
+  const showCursor = !isChat;
 
   return (
     <ClickSpark
@@ -50,8 +54,8 @@ function PageLayout() {
           flexDirection: "column",
         }}
       >
-        {!isChat && <CustomCursor />}
-        {!isChat && <Navbar />}
+        {showCursor && <CustomCursor />}
+        {showNavFooter && <Navbar />}
         <main style={{ flex: 1 }}>
           <Routes>
             <Route path="/" element={<Home />} />
@@ -60,10 +64,11 @@ function PageLayout() {
             <Route path="/about" element={<About />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/ask" element={<Chat />} />
+            <Route path="/login" element={<Login />} />
           </Routes>
         </main>
-        {!isChat && <Footer />}
-        {!isChat && <BackToTop />}
+        {showNavFooter && <Footer />}
+        {showNavFooter && <BackToTop />}
       </div>
     </ClickSpark>
   );
