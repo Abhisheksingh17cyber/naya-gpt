@@ -111,7 +111,7 @@ export function Navbar() {
         {/* CTA Group */}
         <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
           <Link
-            to="/"
+            to="/login"
             className="ghost-btn dm-sans hidden md:flex"
             style={{
               fontSize: 14,
@@ -214,7 +214,7 @@ export function Navbar() {
           ))}
           <div style={{ marginTop: 16, display: "flex", gap: 10 }}>
             <Link
-              to="/"
+              to="/login"
               onClick={() => setMobileOpen(false)}
               className="dm-sans"
               style={{
